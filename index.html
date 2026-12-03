@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Trip Clipper Privacy Policy — Radmacher Labs LLC</title>
+  <style>
+    :root {
+      --charcoal: #171719;
+      --charcoal-raised: #252322;
+      --sandstone: #D0C4B4;
+      --terracotta: #D77E64;
+      --text: #F4EFEB;
+      --muted: #BDB5AE;
+      --divider: #504A46;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--charcoal);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.7;
+    }
+    main {
+      max-width: 44rem;
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem 4rem;
+    }
+    header { margin-bottom: 2rem; }
+    h1 {
+      margin: 0 0 0.85rem;
+      color: var(--sandstone);
+      font-size: clamp(1.7rem, 5vw, 2.15rem);
+      line-height: 1.25;
+      font-weight: 700;
+      border-bottom: 2px solid var(--terracotta);
+      padding-bottom: 0.75rem;
+    }
+    h2 {
+      margin: 2rem 0 0.7rem;
+      color: var(--sandstone);
+      font-size: 1.2rem;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin: 0 0 0.35rem;
+    }
+    p { margin: 0 0 1rem; }
+    ul {
+      margin: 0 0 1rem;
+      padding-left: 1.25rem;
+    }
+    li { margin: 0 0 0.65rem; }
+    strong { color: var(--text); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 0.92em;
+      color: var(--sandstone);
+      background: var(--charcoal-raised);
+      padding: 0.1em 0.35em;
+      border-radius: 4px;
+      word-break: break-word;
+    }
+    footer {
+      margin-top: 2.75rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--divider);
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Trip Clipper Privacy Policy</h1>
+      <p class="meta">Effective Date: December 2, 2026</p>
+      <p class="meta">Publisher: Radmacher Labs LLC</p>
+      <p class="meta">Application: Trip Clipper (<code>com.radmacherlabs.miledger</code>)</p>
+    </header>
+
+    <h2>1. Overview</h2>
+    <p>Trip Clipper is a standalone, offline-first manual business mileage and work-hours ledger published by Radmacher Labs LLC. Trip Clipper does not require user accounts, cloud synchronization, GPS location tracking, analytics, or advertising SDKs.</p>
+
+    <h2>2. Information Stored on Your Device</h2>
+    <p>All records created in Trip Clipper are stored locally on your device in an application-private SQLite database (<code>miledger.db</code>) and application documents storage:</p>
+    <ul>
+      <li><strong>Mileage Entries:</strong> Dates, manually entered miles, start and end times, overnight shift markers, optional notes, and a local edit-history log.</li>
+      <li><strong>Odometer Calculations:</strong> Dates, starting and ending odometer readings, personal miles, business mileage results, and unfinished calculator drafts.</li>
+      <li><strong>User Preferences:</strong> Optional report recipient name, time display format (12-hour or 24-hour), and mileage deduction rate mode or custom rate override.</li>
+      <li><strong>Pre-Restore Safety Snapshot:</strong> When restoring a JSON backup, Trip Clipper writes a local pre-restore JSON snapshot inside app-private storage so you can revert if needed.</li>
+    </ul>
+    <p>Radmacher Labs LLC does not receive, collect, view, or store any of these records on external servers.</p>
+
+    <h2>3. User-Initiated Sharing and Exports</h2>
+    <p>Trip Clipper never transmits data automatically in the background. Data leaves the application only when you explicitly tap an export or backup action:</p>
+    <ul>
+      <li><strong>PDF Reports &amp; CSV Exports:</strong> Generated locally on-device and handed to your device’s native share sheet so you can save, print, or send them via an app of your choice (such as email or file storage).</li>
+      <li><strong>JSON Backups:</strong> Exported locally as a JSON file via your device’s native share sheet and imported via your device’s file picker when you choose to restore.</li>
+    </ul>
+    <p>Once you share a file with a third-party app (such as Gmail, Drive, or Files), that third-party app’s privacy policy governs the shared file.</p>
+
+    <h2>4. Network Behavior and Device Permissions</h2>
+    <ul>
+      <li><strong>Production Network Access:</strong> Trip Clipper operates completely offline. Production Android builds explicitly strip <code>INTERNET</code>, <code>ACCESS_LOCAL_NETWORK</code>, <code>SYSTEM_ALERT_WINDOW</code>, <code>READ_EXTERNAL_STORAGE</code>, and <code>WRITE_EXTERNAL_STORAGE</code> permissions from the merged release manifest.</li>
+      <li><strong>External Links:</strong> Tapping the Privacy Policy link in Settings opens your device’s default web browser via an OS intent (<code>ACTION_VIEW</code>).</li>
+      <li><strong>Automatic Cloud Backup Disabled:</strong> Android automatic cloud backup and device-to-device auto-transfer (<code>android:allowBackup="false"</code>) are disabled so your mileage records are not uploaded automatically to third-party cloud backups without your explicit action.</li>
+    </ul>
+
+    <h2>5. Data Retention and Deletion</h2>
+    <p>Your records remain on your device until you delete individual entries/calculations, restore a different backup, clear Trip Clipper’s app storage in system settings, or uninstall Trip Clipper.</p>
+
+    <h2>6. Children’s Privacy</h2>
+    <p>Trip Clipper is a business recordkeeping utility and is not directed to children under 13.</p>
+
+    <h2>7. Contact</h2>
+    <p>For privacy or support inquiries regarding Trip Clipper, contact <strong>Radmacher Labs LLC</strong> using the developer contact details published on the application’s store listing.</p>
+
+    <footer>
+      <p>© 2026 Radmacher Labs LLC. All rights reserved.</p>
+    </footer>
+  </main>
+</body>
+</html>
