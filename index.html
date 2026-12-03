@@ -92,30 +92,30 @@
     <h2>2. Information Stored on Your Device</h2>
     <p>All records created in Trip Clipper are stored locally on your device in an application-private SQLite database (<code>miledger.db</code>) and application documents storage:</p>
     <ul>
-      <li><strong>Mileage Entries:</strong> Dates, manually entered miles, start and end times, overnight shift markers, optional notes, and a local edit-history log.</li>
+      <li><strong>Mileage Entries:</strong> Dates, manually entered miles, start and end times, overnight shift markers, optional notes, and a local edit-history log (<code>edit_log</code>) recording entry creation, edits, and deletions.</li>
       <li><strong>Odometer Calculations:</strong> Dates, starting and ending odometer readings, personal miles, business mileage results, and unfinished calculator drafts.</li>
       <li><strong>User Preferences:</strong> Optional report recipient name, time display format (12-hour or 24-hour), and mileage deduction rate mode or custom rate override.</li>
       <li><strong>Pre-Restore Safety Snapshot:</strong> When restoring a JSON backup, Trip Clipper writes a local pre-restore JSON snapshot inside app-private storage so you can revert if needed.</li>
     </ul>
     <p>Radmacher Labs LLC does not receive, collect, view, or store any of these records on external servers.</p>
 
-    <h2>3. User-Initiated Sharing and Exports</h2>
-    <p>Trip Clipper never transmits data automatically in the background. Data leaves the application only when you explicitly tap an export or backup action:</p>
+    <h2>3. User-Initiated File Saving, Sharing, and Exports</h2>
+    <p>Trip Clipper never transmits data automatically in the background. Data leaves the application only when you explicitly choose a save, share, export, or backup action:</p>
     <ul>
-      <li><strong>PDF Reports &amp; CSV Exports:</strong> Generated locally on-device and handed to your device’s native share sheet so you can save, print, or send them via an app of your choice (such as email or file storage).</li>
-      <li><strong>JSON Backups:</strong> Exported locally as a JSON file via your device’s native share sheet and imported via your device’s file picker when you choose to restore.</li>
+      <li><strong>PDF Reports &amp; CSV Exports:</strong> Generated locally on-device. You can save them directly to a folder you pick via your device’s system file picker (Android Storage Access Framework) or pass them to your device’s native share sheet to print or send through an app of your choice.</li>
+      <li><strong>JSON Backups:</strong> Exported locally as a JSON file containing your mileage entries, odometer calculations, preferences, and local <code>edit_log</code> history. You can save backups directly to a chosen device folder, share them via the native share sheet, or select a backup file through the document picker when you choose to restore.</li>
     </ul>
-    <p>Once you share a file with a third-party app (such as Gmail, Drive, or Files), that third-party app’s privacy policy governs the shared file.</p>
+    <p>Once you save an independently exported file to device storage or share it with a third-party app (such as Files, Drive, or Gmail), you control that external copy and any third-party app’s privacy policy governs files shared with it.</p>
 
     <h2>4. Network Behavior and Device Permissions</h2>
     <ul>
-      <li><strong>Production Network Access:</strong> Trip Clipper operates completely offline. Production Android builds explicitly strip <code>INTERNET</code>, <code>ACCESS_LOCAL_NETWORK</code>, <code>SYSTEM_ALERT_WINDOW</code>, <code>READ_EXTERNAL_STORAGE</code>, and <code>WRITE_EXTERNAL_STORAGE</code> permissions from the merged release manifest.</li>
-      <li><strong>External Links:</strong> Tapping the Privacy Policy link in Settings opens your device’s default web browser via an OS intent (<code>ACTION_VIEW</code>).</li>
+      <li><strong>Offline Operation:</strong> Trip Clipper operates completely offline and reads its Privacy Policy directly inside the app without requiring network access. Production Android builds explicitly strip <code>INTERNET</code>, <code>ACCESS_LOCAL_NETWORK</code>, <code>SYSTEM_ALERT_WINDOW</code>, <code>READ_EXTERNAL_STORAGE</code>, and <code>WRITE_EXTERNAL_STORAGE</code> permissions from the merged release manifest.</li>
+      <li><strong>Folder &amp; File Access Scoped by OS:</strong> When you choose Save to Device or Restore Backup, Trip Clipper uses Android’s Storage Access Framework / document picker so you grant access only to the specific folder or file you select.</li>
       <li><strong>Automatic Cloud Backup Disabled:</strong> Android automatic cloud backup and device-to-device auto-transfer (<code>android:allowBackup="false"</code>) are disabled so your mileage records are not uploaded automatically to third-party cloud backups without your explicit action.</li>
     </ul>
 
     <h2>5. Data Retention and Deletion</h2>
-    <p>Your records remain on your device until you delete individual entries/calculations, restore a different backup, clear Trip Clipper’s app storage in system settings, or uninstall Trip Clipper.</p>
+    <p>Your mileage entries, odometer calculations, and local <code>edit_log</code> records remain in local app storage on your device until you delete individual records, restore a different backup, clear Trip Clipper’s app storage in system settings, or uninstall Trip Clipper. Independently exported PDF, CSV, and JSON files saved outside the app remain where you saved or shared them until you delete them.</p>
 
     <h2>6. Children’s Privacy</h2>
     <p>Trip Clipper is a business recordkeeping utility and is not directed to children under 13.</p>
